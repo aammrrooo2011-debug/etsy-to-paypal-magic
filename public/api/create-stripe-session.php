@@ -31,6 +31,7 @@ try {
 
     $variationName = trim((string) ($body['variationName'] ?? ''));
     $personalization = trim((string) ($body['personalization'] ?? ''));
+    $promoCode = trim((string) ($body['promoCode'] ?? ''));
     $amount = (float) ($body['amount'] ?? 0);
     $currency = strtolower(trim((string) ($body['currency'] ?? 'gbp')));
     $fbp = trim((string) ($body['fbp'] ?? ''));
@@ -94,6 +95,28 @@ try {
             'event_source_url' => substr($eventSourceUrl !== '' ? $eventSourceUrl : $origin, 0, 500),
         ],
     ];
+
+    $appliedPromoId = null;
+    if ($promoCode !== '') {
+        try {
+            $promoRes = stripeRequest('GET', '/promotion_codes', [
+                'code' => $promoCode,
+                'active' => 'true',
+                'limit' => 1,
+            ], $stripeKey);
+            if (!empty($promoRes['data'][0]['id'])) {
+                $appliedPromoId = $promoRes['data'][0]['id'];
+            }
+        } catch (Throwable $ignored) {
+            // Fall back to allow_promotion_codes on Stripe Checkout
+        }
+    }
+
+    if ($appliedPromoId !== null) {
+        $params['discounts'] = [['promotion_code' => $appliedPromoId]];
+    } else {
+        $params['allow_promotion_codes'] = 'true';
+    }
 
     $session = stripeRequest('POST', '/checkout/sessions', $params, $stripeKey);
 
