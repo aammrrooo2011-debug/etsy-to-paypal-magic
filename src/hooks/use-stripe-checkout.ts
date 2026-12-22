@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 interface CheckoutOptions {
   variationId: string;
@@ -31,17 +30,27 @@ export function useStripeCheckout() {
       const fbp = getCookie("_fbp");
       const fbc = getCookie("_fbc");
 
-      const { data, error: funcError } = await supabase.functions.invoke("create-stripe-session", {
-        body: {
+      const response = await fetch("/api/create-stripe-session.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           ...opts,
           fbp,
           fbc,
           eventSourceUrl: window.location.href,
-        },
+        }),
       });
 
-      if (funcError) throw funcError;
-      if (!data?.url) throw new Error("No checkout URL returned from server.");
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data?.error || "Could not connect to Stripe.");
+      }
+      if (!data?.url) {
+        throw new Error("No checkout URL returned from server.");
+      }
 
       // Redirect to the dynamic Stripe Checkout page
       window.location.href = data.url;
