@@ -1,10 +1,15 @@
 <?php
 
 function loadEnvConfig(): void {
-    $candidates = [
+    $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    $candidates = array_filter([
         __DIR__ . '/.env',
+        dirname(__DIR__) . '/.env',
         dirname(__DIR__, 2) . '/.env',
-    ];
+        dirname(__DIR__, 3) . '/.env',
+        $docRoot !== '' ? rtrim($docRoot, '/') . '/.env' : null,
+        $docRoot !== '' ? dirname(rtrim($docRoot, '/')) . '/.env' : null,
+    ]);
 
     foreach ($candidates as $path) {
         if (!is_file($path) || !is_readable($path)) {
