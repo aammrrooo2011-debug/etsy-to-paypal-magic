@@ -115,7 +115,7 @@ const ProductDetails = () => {
           "sku": (product.sku && product.sku.trim() !== "") ? product.sku.trim() : `QS-${product.id.slice(0, 30)}`,
           "brand": {
             "@type": "Brand",
-            "name": "Serace Islamic Gifts"
+            "name": "QuranSet"
           },
           "aggregateRating": {
             "@type": "AggregateRating",

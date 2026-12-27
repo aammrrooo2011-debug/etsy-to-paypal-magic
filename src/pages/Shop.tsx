@@ -27,7 +27,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-cream/30">
       <SEO 
-        title="Shop All Islamic Gifts | Serace Islamic Gifts"
+        title="Shop All Islamic Gifts | QuranSet"
         description="Browse our complete collection of personalized Quran sets, prayer mats, and Islamic favors. Hand-crafted with love in Turkey."
         url={`${window.location.origin}/shop`}
       />

@@ -24,8 +24,8 @@ const Index = () => {
   return (
     <main className="min-h-screen">
       <SEO 
-        title="Handmade Islamic Gifts | Serace Islamic Gifts" 
-        description="Handcrafted personalized velvet Quran gift set with luxury wooden box. Free 3-day express shipping from Turkey. Perfect for weddings & special occasions."
+        title="QuranSet | Handmade Islamic Gifts" 
+        description="Handcrafted personalized velvet Quran gift set with luxury wooden box. Free 3–5 working day express shipping from Turkey. Perfect for weddings & special occasions."
         url={window.location.origin}
       />
       <Hero />
@@ -66,7 +66,7 @@ const Index = () => {
           <p className="font-bold text-primary text-lg leading-none">
             {currency === 'GBP' ? '£126' : currency === 'USD' ? '$158' : '€145'} 
             <span className="text-xs font-normal text-muted-foreground line-through ml-1">
-              {currency === 'GBP' ? '£140' : currency === 'USD' ? '$175' : '€160'}
+              {currency === 'GBP' ? '£170' : currency === 'USD' ? '$213' : '€195'}
             </span>
           </p>
         </div>

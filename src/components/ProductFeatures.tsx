@@ -11,7 +11,7 @@ const features = [
   },
   {
     icon: Truck,
-    title: "3-Day Express Shipping",
+    title: "3–5 Working Day Express Shipping",
     description: "Free express delivery with full tracking from Turkey"
   },
   {

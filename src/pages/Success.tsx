@@ -108,7 +108,7 @@ const Success = () => {
               Order Confirmed!
             </h1>
             <p className="text-muted-foreground mb-8">
-              Jazakallah khair for your order. Thank you for shopping with Serace Islamic Gifts.
+              Jazakallah khair for your order. Thank you for shopping with QuranSet.
             </p>
 
             {loading && (

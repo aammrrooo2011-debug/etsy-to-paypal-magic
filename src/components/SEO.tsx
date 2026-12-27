@@ -11,7 +11,7 @@ interface SEOProps {
 }
 
 export default function SEO({ title, description, name, type, url, image, structuredData }: SEOProps) {
-  const siteTitle = 'Handmade Islamic Gifts | Serace Islamic Gifts';
+  const siteTitle = 'QuranSet | Handmade Islamic Gifts';
   const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
   const defaultImage = 'https://i.etsystatic.com/24474694/r/il/89eeb7/4799657141/il_794xN.4799657141_3nko.jpg';
   
@@ -30,7 +30,7 @@ export default function SEO({ title, description, name, type, url, image, struct
       <meta property='og:image' content={image || defaultImage} />
 
       {/* Twitter tags */}
-      <meta name='twitter:creator' content={name || 'Serace Islamic Gifts'} />
+      <meta name='twitter:creator' content={name || 'QuranSet'} />
       <meta name='twitter:card' content={type === 'article' || type === 'product' ? 'summary_large_image' : 'summary'} />
       <meta name='twitter:title' content={fullTitle} />
       <meta name='twitter:description' content={description} />

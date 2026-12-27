@@ -63,7 +63,7 @@ const OrderForm = () => {
 
           </p>
           <p className="text-sm text-muted-foreground mb-8">
-            Scroll back up to select your variation and personalisation, then come back here to pay.
+            Select your gift set and add optional personalisation below, then pay securely.
           </p>
 
           <div className="space-y-4 bg-card border border-border rounded-2xl p-8 shadow-soft animate-soft-fade-in">
@@ -73,7 +73,7 @@ const OrderForm = () => {
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-lg text-foreground">Pay by Card (Stripe)</h3>
                 <span className="text-xs font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-2 py-1 rounded-full">
-                  BEST PRICE — 10% OFF
+                  SAVE 26% — COMPLETE SET
                 </span>
               </div>
               <ul className="text-sm text-muted-foreground space-y-1 text-left">

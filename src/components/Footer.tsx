@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-left">
           {/* Brand & Info */}
           <div className="space-y-4">
-            <h3 className="font-bold text-lg">Personalized Quran Gift Sets</h3>
+            <h3 className="font-bold text-lg">QuranSet</h3>
             <p className="text-sm text-muted-foreground max-w-xs">
               Handcrafted in Turkey. Luxury Islamic gifts for your most special occasions.
             </p>
@@ -51,7 +51,7 @@ const Footer = () => {
 
         <div className="pt-8 border-t border-border text-center">
           <p className="text-sm text-muted-foreground">
-            © 2026 Personalized Quran Gift Sets. All rights reserved.
+            © 2026 QuranSet. All rights reserved.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground font-medium">
             <span className="flex items-center gap-1">🇹🇷 Handcrafted in Turkey</span>
